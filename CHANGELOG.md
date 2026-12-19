@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] - 2026-12-19
+
 ### Highlights
 
 - **Inclusion of atoms preserves, and does not reflect.** When the eligible
@@ -115,10 +119,10 @@ Follow these steps exactly when creating a new release.
 
 ### Task 1. Update release metadata (manual edits)
 
-1.1. CITATION.cff: update version and date-released
-1.2. lakefile.toml: update version
-1.3. CHANGELOG.md: add section, move unreleased entries, update links
-1.4. pyproject.toml: update version (near top of the file)
+1.1. `CITATION.cff`: update version and date-released
+1.2. `lakefile.toml`: update version
+1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
+1.4. `pyproject.toml`: update version (near top of the file)
 
 ### Task 2. Set Up and Validate
 
@@ -184,7 +188,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-individuation/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-individuation/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.3.0
 [0.2.1]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.2.1
 [0.2.0]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.2.0
 [0.1.1]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.1.1
