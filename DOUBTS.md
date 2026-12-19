@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -141,47 +142,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Agreement, Sameness, and Distinctness
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read agreement on descriptors as identity, or failure to show sameness as distinctness.
-
-#### Current Knowledge
-
-Agreement on observed properties or structural descriptors does not establish identity of the intended referents.
-Distinct referents may agree on every recorded descriptor.
-Failure to establish sameness from available evidence does not establish distinctness.
-
-#### Standing Rules
-
-1. Do not present agreement on descriptors as establishing identity.
-2. Do not present failure to establish sameness as establishing distinctness.
-
-### UC-002. (STANDING RULES) Same-Unit Within the Construction
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a same-unit result as holding beyond the construction.
-
-#### Current Knowledge
-
-Support equality establishes same-unit only within this construction.
-This does not alter the formal same-or-distinct result for successful presentations within the exclusive-whole construction.
-
-#### Standing Rules
-
-1. State the co-membership criterion and support interpretation with every same-unit or distinct-unit result.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->
