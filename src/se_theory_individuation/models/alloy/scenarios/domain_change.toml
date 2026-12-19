@@ -1,0 +1,124 @@
+schema = "se-alloy-scenario-1"
+id = "domain-change"
+question = "When the eligible domain of atoms grows or shrinks, with bonds and boundary commitments fixed on the atoms, which commitment statuses carry over in each direction, and on what smallest carrier does each failure occur?"
+lean = [
+    "IND.DEF.BOND_GENERATED",
+    "IND.THM.CONSISTENT_IFF_NO_SEPARATED_CONNECTED",
+    "IND.THM.FORBIDDEN_IFF_EXTEND_CONNECTS",
+    "IND.DEF.WITHIN",
+    "IND.THM.REQUIRED_WITHIN_MONO",
+    "IND.THM.FORBIDDEN_WITHIN_MONO",
+    "IND.THM.CONSISTENT_WITHIN_ANTI",
+    "IND.THM.UNDETERMINED_WITHIN_ANTI",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.DEF.UNDETERMINED",
+]
+model = "../domain_change.als"
+limitations = "Bounded evidence for the BoundaryCompatibility remark that inclusion of atoms alone does not establish preservation or reflection of connectivity. Expected outcomes were predicted by hand before the model was written; the proposal's prediction for Undetermined was corrected before the model was written (it carries under restriction), and one prediction (ConsistentExtends_1) was corrected after the first run, as its note records. Bonds and boundary commitments are fixed relations on all atoms, restricted to each domain, so the domains share a common carrier by inclusion. Results hold for the stated carrier sizes. The model writes the Persistence definitions directly; it does not open the Persistence models."
+
+# === Extension: from the smaller domain to the larger ===
+
+[[command]]
+label = "RequiredExtends_5"
+kind = "check"
+scope = "for 5 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenExtends_5"
+kind = "check"
+scope = "for 5 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "ConsistentExtends_1"
+kind = "check"
+scope = "for exactly 1 Atom"
+expected = "counterexample-found"
+note = "Prediction corrected after the first run, which predicted no counterexample. The smaller domain may be empty, and the one atom added carries a boundary with itself (a != a), which is inconsistent. The case is degenerate; OriginalBoundariesExtend gives the substantive failure."
+
+[[command]]
+label = "ConsistentExtends_2"
+kind = "check"
+scope = "for exactly 2 Atom"
+expected = "counterexample-found"
+
+[[command]]
+label = "OriginalBoundariesExtend_2"
+kind = "check"
+scope = "for exactly 2 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "OriginalBoundariesExtend_3"
+kind = "check"
+scope = "for exactly 3 Atom"
+expected = "counterexample-found"
+note = "A boundary between two original atoms, respected in the smaller domain, is crossed through a new atom bonded to both."
+
+[[command]]
+label = "UndeterminedExtendsToRequired_2"
+kind = "run"
+scope = "for exactly 2 Atom"
+expected = "no-instance"
+
+[[command]]
+label = "UndeterminedExtendsToRequired_3"
+kind = "run"
+scope = "for exactly 3 Atom"
+expected = "instance-found"
+
+[[command]]
+label = "UndeterminedExtendsToForbidden_2"
+kind = "run"
+scope = "for exactly 2 Atom"
+expected = "no-instance"
+
+[[command]]
+label = "UndeterminedExtendsToForbidden_3"
+kind = "run"
+scope = "for exactly 3 Atom"
+expected = "instance-found"
+
+# === Restriction: from the larger domain to the smaller ===
+
+[[command]]
+label = "ConsistentRestricts_5"
+kind = "check"
+scope = "for 5 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "UndeterminedRestricts_5"
+kind = "check"
+scope = "for 5 Atom"
+expected = "no-counterexample"
+note = "Follows from Required and Forbidden carrying under extension."
+
+[[command]]
+label = "RequiredRestricts_2"
+kind = "check"
+scope = "for exactly 2 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredRestricts_3"
+kind = "check"
+scope = "for exactly 3 Atom"
+expected = "counterexample-found"
+note = "Negative control: connectivity through an atom outside the smaller domain is lost on restriction."
+
+[[command]]
+label = "ForbiddenRestricts_2"
+kind = "check"
+scope = "for exactly 2 Atom"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenRestricts_3"
+kind = "check"
+scope = "for exactly 3 Atom"
+expected = "counterexample-found"
+note = "The boundary that forbids the pair involves an atom outside the smaller domain."

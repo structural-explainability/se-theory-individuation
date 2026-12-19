@@ -11,6 +11,26 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Highlights
+
+- **Inclusion of atoms preserves, and does not reflect.** When the eligible
+  domain grows, Required and Forbidden carry; when it shrinks, Consistent and
+  Undetermined carry, all proved in Lean. Each other direction fails on as few
+  as three atoms: adding one atom can make a pair required and cross a boundary
+  that held among the original atoms.
+
+### Added
+
+- `SE.Individuation.Structural.DomainChange`: `Within`, with
+  `required_within_mono`, `forbidden_within_mono`, `consistent_within_anti`,
+  and `undetermined_within_anti`.
+- `SETest.Individuation.DomainChange`: a three-atom example in which
+  connectivity and consistency are not reflected from the larger domain.
+- **Alloy model** (`src/se_theory_individuation/models/alloy/`):
+  `domain_change.als` checks each status in both directions and brackets the
+  smallest carrier for each failure. Checked by `se-formal-model-kit-java`.
+- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+
 ### Changed
 
 - Updated supporting files.

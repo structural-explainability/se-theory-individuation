@@ -10,6 +10,7 @@ public import SE.Individuation.Structural.Account
 public import SE.Individuation.Structural.Transport
 public import SE.Individuation.Structural.Commitments
 public import SE.Individuation.Structural.BoundaryCompatibility
+public import SE.Individuation.Structural.DomainChange
 
 /-!
 # SE Theory: Individuation

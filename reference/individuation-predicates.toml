@@ -109,3 +109,13 @@ lean_symbol = "SE.Individuation.Structural.Setting.supportEquality"
 lean_kind = "def"
 source_module = "SE.Individuation.Structural.Commitments"
 description = "Equality of supports on successful presentations. It is the relation shown admissible for the same-unit and distinct-unit commitments."
+
+[predicate.Within]
+order = 11
+id = "Within"
+cite_id = "IND.DEF.WITHIN"
+name = "Within a domain"
+lean_symbol = "SE.Individuation.Structural.Within"
+lean_kind = "def"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "The pairs of a relation whose atoms both lie in an eligible domain. Bonds and boundaries are fixed on a common carrier; each domain sees only those among its own atoms."

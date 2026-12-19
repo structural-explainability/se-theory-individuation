@@ -592,3 +592,53 @@ lean_symbol = "SE.Individuation.Structural.Setting.BondGenerated.admissible_of_c
 lean_kind = "theorem"
 source_module = "SE.Individuation.Structural.BoundaryCompatibility"
 description = "Consistent bonds and separation commitments make the co-membership of a bond-generated setting admissible in the sense of the Persistence commitment calculus."
+
+[theorem.WithinMono]
+order = 59
+id = "WithinMono"
+cite_id = "IND.THM.WITHIN_MONO"
+name = "Within is monotone in the domain"
+lean_symbol = "SE.Individuation.Structural.within_mono"
+lean_kind = "theorem"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "Restricting to a larger domain keeps every pair restricted to a smaller one."
+
+[theorem.RequiredWithinMono]
+order = 60
+id = "RequiredWithinMono"
+cite_id = "IND.THM.REQUIRED_WITHIN_MONO"
+name = "Required carries to a larger domain"
+lean_symbol = "SE.Individuation.Structural.required_within_mono"
+lean_kind = "theorem"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "A pair required in a domain is required in every larger domain. It need not be required in a smaller one."
+
+[theorem.ForbiddenWithinMono]
+order = 61
+id = "ForbiddenWithinMono"
+cite_id = "IND.THM.FORBIDDEN_WITHIN_MONO"
+name = "Forbidden carries to a larger domain"
+lean_symbol = "SE.Individuation.Structural.forbidden_within_mono"
+lean_kind = "theorem"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "A pair forbidden in a domain is forbidden in every larger domain. It need not be forbidden in a smaller one."
+
+[theorem.ConsistentWithinAnti]
+order = 62
+id = "ConsistentWithinAnti"
+cite_id = "IND.THM.CONSISTENT_WITHIN_ANTI"
+name = "Consistency carries to a smaller domain"
+lean_symbol = "SE.Individuation.Structural.consistent_within_anti"
+lean_kind = "theorem"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "Commitments consistent in a domain are consistent in every smaller domain. They need not be consistent in a larger one, even when no new commitment is made among the original atoms."
+
+[theorem.UndeterminedWithinAnti]
+order = 63
+id = "UndeterminedWithinAnti"
+cite_id = "IND.THM.UNDETERMINED_WITHIN_ANTI"
+name = "Undetermined carries to a smaller domain"
+lean_symbol = "SE.Individuation.Structural.undetermined_within_anti"
+lean_kind = "theorem"
+source_module = "SE.Individuation.Structural.DomainChange"
+description = "A pair undetermined in a domain is undetermined in every smaller domain containing it. In a larger domain it may become required or forbidden."
