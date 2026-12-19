@@ -163,7 +163,7 @@ Review all generated and modified files before committing.
 ### Task 3. Commit and Push
 
 ```shell
-git add -A
+git add .
 git commit -m "Prep X.Y.Z"
 git push -u origin main
 ```
