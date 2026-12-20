@@ -1,0 +1,62 @@
+schema = "se-refinery-scenario-1"
+id = "individuation-candidate-atom"
+question = "When an atom's eligibility is open, which statuses of the atoms already eligible are decided, and how does each eligibility choice settle a~c?"
+lean = [
+  "IND.DEF.WITHIN",
+  "IND.THM.REQUIRED_WITHIN_MONO",
+  "IND.THM.UNDETERMINED_WITHIN_ANTI",
+]
+problem = "../candidate_atom.problem"
+limitations = "One candidate atom on a three-atom carrier; results are the generator's report, not proofs. Eligibility is modeled by Refinery's existence; the correspondence with IND.DEF.WITHIN is argued in the module header, not proved."
+
+[[task]]
+label = "partial-domain"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: a~b holds if b is eligible; a~c is not decided while b's eligibility is open."
+
+[task.values]
+"exists(b)" = "unknown"
+"E(a, b)" = "true"
+"E(a, c)" = "unknown"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "partial-domain"
+expected = "success"
+
+[[task]]
+label = "b-eligible"
+kind = "propagate"
+statements = ["exists(b)."]
+expected = "consistent"
+note = "Retrospective counterpart (domain observed): with b eligible, a~c is required. An undetermined pair became required when the domain grew."
+
+[task.values]
+"E(a, c)" = "true"
+
+[[task]]
+label = "b-ineligible-identified"
+kind = "generate"
+requires = "realizable"
+statements = ["!exists(b).", "E(a, c)."]
+expected = "success"
+
+[[task]]
+label = "b-ineligible-separated"
+kind = "generate"
+requires = "realizable"
+statements = ["!exists(b).", "!E(a, c)."]
+expected = "success"
+note = "With b-ineligible-identified: on {a, c}, a~c is undetermined."
+
+[[task]]
+label = "keep-a-c-apart"
+kind = "propagate"
+statements = ["!E(a, c)."]
+expected = "consistent"
+note = "Prediction: choosing to separate a and c propagates that b is not eligible."
+
+[task.values]
+"exists(b)" = "false"

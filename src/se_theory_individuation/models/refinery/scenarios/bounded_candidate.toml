@@ -1,0 +1,43 @@
+schema = "se-refinery-scenario-1"
+id = "individuation-bounded-candidate"
+question = "Prospective boundary selection: given a warranted boundary between eligible atoms, which candidate atoms can become eligible without the bonds crossing it?"
+lean = [
+  "IND.DEF.WITHIN",
+  "IND.THM.CONSISTENT_WITHIN_ANTI",
+  "IND.THM.FORBIDDEN_WITHIN_MONO",
+]
+problem = "../bounded_candidate.problem"
+limitations = "One candidate atom on a three-atom carrier; results are the generator's report, not proofs. The boundary is taken as warranted; the theory does not say how."
+
+[[task]]
+label = "partial-domain"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: the boundary forbids a~c, and propagation already excludes b from the eligible domain."
+
+[task.values]
+"E(a, c)" = "false"
+"exists(b)" = "false"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "partial-domain"
+expected = "success"
+
+[[task]]
+label = "b-eligible"
+kind = "generate"
+requires = "realizable"
+statements = ["exists(b)."]
+expected = "unsatisfiable"
+note = "Consistency on {a, c} does not carry to {a, b, c} (the upward failure of IND.THM.CONSISTENT_WITHIN_ANTI)."
+
+[[task]]
+label = "all-realizations"
+kind = "generate"
+requires = "realizable"
+solutions = 5
+solution_count = 1
+expected = "success"
+note = "One realization: b ineligible, a and c in separate wholes."

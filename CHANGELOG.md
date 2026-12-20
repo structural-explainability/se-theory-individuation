@@ -11,6 +11,28 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_individuation/models/refinery/`): the
+  three-atom domain-change example as a partial domain, with eligibility as
+  Refinery's existence (checked by se-formal-model-kit-java 0.2.0 or later;
+  needs Java 25 or later).
+  - **Theoretical finding:** statuses that depend on which atoms exist are
+    expressible through `IND.DEF.WITHIN`; excluding a candidate atom whose bonds
+    would cross a boundary follows from the existing `Within`, `Required`, and
+    `Consistent` results (an argument, not a new Lean theorem).
+  - **Computational evidence:** all ten tasks observed as predicted, with
+    expected outcomes written before the first run. While the candidate's
+    eligibility is open, a~c is undetermined; making it eligible makes a~c
+    required; keeping a and c apart, or a boundary between them, propagates
+    that the candidate is not eligible. Bounded evidence on one carrier.
+  - **Consequence:** the Persistence open question on existence-relative status
+    is resolved through `IND.DEF.WITHIN`. Domain eligibility remains the
+    responsibility of Individuation; Persistence retains its fixed-carrier
+    semantics.
+  - Retrospective (domain observed) and prospective (domain chosen) readings use
+    the same `Within` statuses.
+
 ---
 
 ## [0.3.0] - 2026-12-19

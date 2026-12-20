@@ -1,0 +1,18 @@
+% bounded_candidate.problem
+%
+% The same partial domain with a warranted boundary between a and c.
+% On {a, c} the commitments are consistent; on {a, b, c} the bonds cross
+% the boundary (IND.THM.CONSISTENT_WITHIN_ANTI does not carry upward).
+
+problem bounded_candidate.
+import bonds.
+
+multi b.
+Atom(a). Atom(b). Atom(c).
+?exists(b).
+equals(b, b).
+!exists(Atom::new).
+
+bond(a, b).
+bond(b, c).
+boundary(a, c).

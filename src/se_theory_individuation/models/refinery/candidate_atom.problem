@@ -1,0 +1,19 @@
+% candidate_atom.problem
+%
+% The three-atom domain-change example of SETest.Individuation.DomainChange
+% and the Alloy model, as a partial domain.
+% Bonds join a with b and b with c. Atoms a and c are eligible;
+% b is a candidate: its eligibility is unknown.
+% Without a boundary, a~c is undetermined on {a, c} and required on {a, b, c}.
+
+problem candidate_atom.
+import bonds.
+
+multi b.
+Atom(a). Atom(b). Atom(c).
+?exists(b).
+equals(b, b).
+!exists(Atom::new).
+
+bond(a, b).
+bond(b, c).

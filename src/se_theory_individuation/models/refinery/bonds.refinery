@@ -1,0 +1,52 @@
+% bonds.refinery
+%
+% Shared Refinery module: bonds, boundaries, and whole co-membership on a
+% common carrier of atoms. Imported by the problems in this folder.
+%
+% Eligibility is Refinery's existence. An atom whose existence is unknown is
+% a candidate for the eligible domain; a relation fact on an atom that does
+% not exist is not part of the model. So Refinery evaluates bonds and
+% boundaries within the eligible domain, as IND.DEF.WITHIN does.
+%
+% Lean definitions and theorems (reference/):
+%   IND.DEF.WITHIN, IND.THM.REQUIRED_WITHIN_MONO, IND.THM.FORBIDDEN_WITHIN_MONO,
+%   IND.THM.CONSISTENT_WITHIN_ANTI, IND.THM.UNDETERMINED_WITHIN_ANTI
+%   and the Persistence definitions they use (PS.DEF.ADMISSIBLE, PS.DEF.REQUIRED,
+%   PS.DEF.FORBIDDEN).
+%
+% Interpretation:
+%   Atom      an atom of the common carrier.
+%   bond      bonds P: pairs whose atoms belong to one whole.
+%   boundary  boundaries D: warranted separations.
+%   E         whole co-membership, left unknown for Refinery to complete.
+%
+% The admissibility errors and equivalence-law propagation rules are written
+% from the Persistence definitions, as in the Persistence Refinery module;
+% a theory repository cannot import another repository's models.
+
+module bonds.
+
+class Atom.
+
+pred bond(Atom x, Atom y).
+pred boundary(Atom x, Atom y).
+pred E(Atom x, Atom y).
+
+default !bond(*, *).
+default !boundary(*, *).
+
+error notReflexive(Atom x) <-> !E(x, x).
+error notSymmetric(Atom x, Atom y) <-> E(x, y), !E(y, x).
+error notTransitive(Atom x, Atom y, Atom z) <-> E(x, y), E(y, z), !E(x, z).
+error bondSplit(Atom x, Atom y) <-> bond(x, y), !E(x, y).
+error boundaryCrossed(Atom x, Atom y) <-> boundary(x, y), E(x, y).
+
+propagation rule reflexive(Atom x) ==> E(x, x).
+propagation rule bonded(Atom x, Atom y) <-> must bond(x, y) ==> E(x, y).
+propagation rule symmetric(Atom x, Atom y) <-> must E(x, y) ==> E(y, x).
+propagation rule transitive(Atom x, Atom y, Atom z) <->
+    must E(x, y), must E(y, z) ==> E(x, z).
+propagation rule separated(Atom x, Atom y) <-> must boundary(x, y) ==> !E(x, y).
+propagation rule separate(Atom x, Atom y, Atom z) <->
+    must E(x, y), must !E(y, z) ==> !E(x, z).
+propagation rule separateSymmetric(Atom x, Atom y) <-> must !E(x, y) ==> !E(y, x).
