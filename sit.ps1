@@ -2,9 +2,9 @@
 
 <#
 ============================================================
-sit-src-zensical-only.ps1 (ALL-PY-SRC-REPOS+CUSTOM src with no python)
+sit.ps1 (ALL-PY-SRC-REPOS)
 ============================================================
-Updated: 2026-12-22
+Updated: 2026-12-06
 FOR: Windows PowerShell. On macOS or Linux, use sit.sh instead.
 
 WHAT: Gets a project situated in one command: installs Python,
@@ -13,14 +13,14 @@ WHAT: Gets a project situated in one command: installs Python,
 
 HOW: 1. Open the project folder in VS Code.
         Use one VS Code window per project.
-        Check: the Explorer (left side) shows sit-src-zensical-only.ps1 at the top level,
+        Check: the Explorer (left side) shows sit.ps1 at the top level,
         not inside another folder. If not, choose File > Open Folder
-        and select the folder that contains sit-src-zensical-only.ps1.
+        and select the folder that contains sit.ps1.
      2. Open a terminal: in the VS Code menu, choose Terminal > New Terminal.
         It opens in the project folder and uses PowerShell.
      3. Paste this command and press Enter:
 
-        .\sit-src-zensical-only.ps1
+        .\sit.ps1
 
      If Windows says running scripts is disabled, paste this,
      press Enter, then run the command above again:
@@ -81,7 +81,7 @@ Invoke-Step { git add . }
 Invoke-Step { uvx prek run --all-files }
 
 # === Type check ===
-# Invoke-ReportOnly { uv run ty check } "ty found type issues (see above). Continuing; fix them when you can."
+Invoke-ReportOnly { uv run ty check } "ty found type issues (see above). Continuing; fix them when you can."
 
 # === Tests ===
 $testFiles = @()
