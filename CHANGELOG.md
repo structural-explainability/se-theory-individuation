@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.4.0] - 2026-12-22
+
 ### Added
 
 - **Refinery models** (`src/se_theory_individuation/models/refinery/`): the
@@ -32,6 +36,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     semantics.
   - Retrospective (domain observed) and prospective (domain chosen) readings use
     the same `Within` statuses.
+
+### Changed
+
+- Depends on se-theory-persistence `v0.8.0` (was `v0.7.0`). No Lean source changes were needed.
 
 ---
 
@@ -174,7 +182,7 @@ If Mac/linux, use `bash sit.sh`.
 
 ```shell
 ./rel.ps1
-./sit.ps1
+./sit-src-zensical-only.ps1
 uvx cffconvert --validate
 uvx --with packaging validate-pyproject pyproject.toml
 uvx se-manifest-schema validate-manifest --strict
@@ -210,7 +218,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-individuation/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-individuation/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.3.0
 [0.2.1]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.2.1
 [0.2.0]: https://github.com/structural-explainability/se-theory-individuation/releases/tag/v0.2.0

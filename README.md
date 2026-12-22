@@ -79,7 +79,7 @@ Use VS Code Menu:
 View / Command Palette / `Developer: Reload Window` to refresh.
 
 ```shell
-.\sit.ps1
+.\sit-src-zensical-only.ps1
 .\rel.ps1
 
 # inspect shared theory-reference command surface
