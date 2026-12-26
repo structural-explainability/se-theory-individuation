@@ -15,6 +15,7 @@ transport of these results between settings, and
 the connection to the Persistence commitment calculus.
 
 - [Lean API Reference](https://structural-explainability.github.io/se-theory-individuation/lean/)
+- [Leanguish Readings](https://structural-explainability.github.io/se-theory-individuation/leanguish/)
 - [GitHub Repository](https://github.com/structural-explainability/se-theory-individuation)
 - [Research Doubts and Open Questions](https://github.com/structural-explainability/se-theory-individuation/blob/main/DOUBTS.md)
 - [Research Decisions](https://github.com/structural-explainability/se-theory-individuation/blob/main/DECISIONS.md)
