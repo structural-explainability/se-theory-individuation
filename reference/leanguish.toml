@@ -1,0 +1,50 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+Before determining whether something has changed, it is necessary to
+establish what constitutes one thing. An industrial assembly may be treated
+as a single unit or as a collection of individual components, depending on
+the granularity and criteria of the investigation.
+
+Individuation theory starts from a stated criterion for which elements
+belong together. It formalizes the conditions under which a collection of
+elements constitutes one whole and a presentation successfully identifies
+that whole. It also establishes conditions under which different
+presentations identify the same unit or distinct units. The theory does not
+determine which criterion is appropriate for a particular domain.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.Individuation.Structural.Setting",
+    "SE.Individuation.Structural.Setting.WholeConditions",
+    "SE.Individuation.Structural.Setting.Succeeds",
+    "SE.Individuation.Structural.Setting.succeeds_iff_isClass",
+    "SE.Individuation.Structural.Setting.SameUnit",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.Individuation.Structural.Setting.sameUnit_or_distinctUnits",
+    "SE.Individuation.Structural.PresentationTransport.sameUnit_iff",
+    "SE.Individuation.Structural.consistent_iff_no_separated_connected",
+]
