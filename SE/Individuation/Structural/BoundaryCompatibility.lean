@@ -59,10 +59,10 @@ theorem bondClosure_iff_generated {r : C → C → Prop} {x y : C} :
     | trans _ _ ih1 ih2 => exact Generated.trans ih1 ih2
   · intro h
     induction h with
-    | rel hxy => exact BondClosure.rel hxy
+    | rel _ _ hxy => exact BondClosure.rel hxy
     | refl x => exact BondClosure.refl x
-    | symm _ ih => exact BondClosure.symm ih
-    | trans _ _ ih1 ih2 => exact BondClosure.trans ih1 ih2
+    | symm _ _ _ ih => exact BondClosure.symm ih
+    | trans _ _ _ _ _ ih1 ih2 => exact BondClosure.trans ih1 ih2
 
 /-- Finite-path characterization: bonded atoms are co-members exactly when a finite chain of
 bonds, each used in either direction, connects them. The chain explains the co-membership. -/
